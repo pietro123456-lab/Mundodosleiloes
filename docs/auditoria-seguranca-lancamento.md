@@ -105,3 +105,7 @@ A primeira consulta pós-migration mostrou que permaneciam privilégios DELETE, 
 
 ## Atualização — estado inicial e recarga autoritativa
 Foi adicionada a RPC `game_get_or_create_state()` para inicializar o estado padrão dentro do Supabase, sem INSERT direto pelo navegador. O frontend não usa mais o estado econômico do localStorage como fallback de login e a ação de sincronizar consulta o servidor. O cache local é apenas visual. A migration precisa ser executada no projeto Supabase e o fluxo de login/primeira conta/conta existente deve ser testado.
+
+
+## Atualização — sequência de bônus diário
+A função `game_claim_daily_bonus()` agora calcula a sequência consecutiva com datas UTC do servidor, aplica bônus crescente de 25 moedas por dia (limitado a +250) e registra a recompensa entregue no estado. A interface mostra sequência e prêmio previsto. A migration `20261208_daily_streak_rewards.sql` precisa ser executada no Supabase antes de usar a nova regra.
