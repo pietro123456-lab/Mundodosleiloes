@@ -125,3 +125,8 @@ A consulta de verificação mostrou que ainda existiam privilégios DELETE, REFE
 
 ## Inicialização e recarga do progresso pelo servidor
 Execute `supabase/migrations/20261126_server_state_bootstrap.sql` no SQL Editor. O frontend passa a criar/carregar o estado inicial por RPC autenticada, sem confiar em saldo ou inventário recuperados do armazenamento local. A ação de sincronizar consulta novamente o estado oficial no Supabase; o armazenamento local é somente cache visual.
+
+
+## Sequência de bônus diário
+
+A migration `supabase/migrations/20261208_daily_streak_rewards.sql` atualiza o bônus diário para contar dias consecutivos pelo relógio UTC do servidor. A recompensa começa em 250 moedas + 10 XP e aumenta 25 moedas por dia consecutivo, até um adicional máximo de 250 moedas. A validação e o pagamento são feitos dentro de uma transação no Supabase.
